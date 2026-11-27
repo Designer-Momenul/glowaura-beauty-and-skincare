@@ -1,0 +1,2717 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        :root {
+            --primary-color: #d48c94;      /* সফট রোজ পিঙ্ক */
+            --primary-hover: #DB3281;      /* ডার্ক রোজ পিঙ্ক */
+            --bg-light: #F2E2AF;           /* হালকা ক্রিমি পিঙ্ক ব্যাকগ্রাউন্ড */
+            --text-dark: #333333;          /* ডার্ক চারকোল টেক্সট */
+            --text-muted: #777777;         /* হালকা গ্রে টেক্সট */
+            --glass-bg: rgba(255, 255, 255, 0.85);
+        }
+		/* ================= Smooth Browse & Scroll Styling ================= */
+html {
+    scroll-behavior: smooth; /* পুরো পেজে স্মুথ স্ক্রল চালু করবে */
+}
+
+/* Sticky Navbar-এর নিচে সেকশনের টাইটেল যেন ঢেকে না যায় */
+section {
+    scroll-margin-top: 85px; 
+}
+
+/* ন্যাভবারে অ্যাক্টিভ সেকশন হাইলাইট */
+.nav-links li a.active-link {
+    color: var(--primary-color, #d48c94);
+    font-weight: 500;
+}
+
+.nav-links li a.active-link::after {
+    width: 100%;
+}
+
+/* Scroll to Top বাটন */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 95px; /* চ্যাটবট বাটনের ঠিক ওপরে থাকবে */
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: var(--primary-dark, #b3626c);
+    border: 1.5px solid var(--primary-color, #d48c94);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 6px 18px rgba(212, 140, 148, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.scroll-top-btn.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.scroll-top-btn:hover {
+    background-color: var(--primary-color, #d48c94);
+    color: #ffffff;
+}
+
+		
+		
+        body {
+            background-color: var(--bg-light);
+            height: 200vh; 
+        }
+
+
+        /* ================= Navbar Styling ================= */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px); /* গ্লাস ইফেক্ট */
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 140, 148, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        /* স্ক্রল করলে ন্যাভবার কিছুটা ছোট এবং শ্যাডো যুক্ত হবে */
+        .navbar.scrolled {
+            padding: 12px 6%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        /* ব্র্যান্ড লোগো */
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        /* নেভিগেশন লিংকসমূহ */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 15px;
+            font-weight: 400;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        /* হোভার করলে নিচে সুন্দর আন্ডারলাইন অ্যানিমেশন */
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links li a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        /* ডানপাশের আইকনগুলো (Search, Cart, User) */
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icons i {
+            font-size: 18px;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        .nav-icons i:hover {
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        /* কার্ট ব্যাজ (Cart Count) */
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        /* মোবাইল মেনু বাটন (Hamburger) */
+        .hamburger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* সার্চ বার পপ-আপ (Search Overlay) */
+        .search-box {
+            position: absolute;
+            top: 100%;
+            right: 6%;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            display: none;
+            align-items: center;
+            border: 1px solid rgba(212, 140, 148, 0.3);
+        }
+
+        .search-box.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            padding: 5px 10px;
+            font-size: 14px;
+            width: 220px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= Responsive Design (Mobile & Tablet) ================= */
+        @media (max-width: 900px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%; /* শুরুতে স্ক্রিনের বাইরে থাকবে */
+                width: 260px;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                gap: 25px;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.05);
+                transition: right 0.4s ease;
+            }
+
+            /* জাভাস্ক্রিপ্ট দিয়ে active ক্লাস যোগ হলে মেনু ভেতরে আসবে */
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+/* CSS Variables: কালার এবং ফন্ট কন্ট্রোল */
+:root {
+    --primary-color: #d48c94;      /* সফট রোজ পিঙ্ক */
+    --primary-dark: #b3626c;       /* ডার্ক রোজ পিঙ্ক */
+    --ai-accent: #8e6cef;          /* AI ফিচার হাইলাইট ল্যাভেন্ডার */
+    --hero-bg: linear-gradient(135deg, #fff6f8 0%, #fceef1 50%, #f7f2fa 100%);
+    --text-dark: #262223;          /* ডার্ক চারকোল টেক্সট */
+    --text-muted: #686163;         /* হালকা গ্রে টেক্সট */
+    --card-bg: #ffffff;
+}
+
+
+/* ================= Hero Banner Section ================= */
+.hero-section {
+    background: var(--hero-bg);
+    min-height: 92vh;
+    padding: 120px 6% 80px 6%; /* উপরে ন্যাভবারের জায়গা রেখে প্যাডিং */
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hero-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+}
+
+/* বাম পাশ: কন্টেন্ট স্টাইলিং */
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(255, 255, 255, 0.85);
+    color: var(--primary-dark);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 30px;
+    letter-spacing: 0.6px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(212, 140, 148, 0.25);
+    box-shadow: 0 4px 15px rgba(212, 140, 148, 0.08);
+}
+
+.hero-tag i {
+    color: var(--ai-accent);
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.18;
+    color: var(--text-dark);
+    margin-bottom: 22px;
+}
+
+.hero-content h1 span {
+    color: var(--primary-dark);
+    font-style: italic;
+}
+
+.hero-desc {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: 34px;
+}
+
+/* বাটন গ্রুপ */
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.btn-primary {
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: #ffffff;
+    padding: 15px 32px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 25px rgba(179, 98, 108, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(179, 98, 108, 0.38);
+}
+
+.btn-secondary {
+    text-decoration: none;
+    background-color: #ffffff;
+    color: var(--text-dark);
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 500;
+    border: 1.5px solid rgba(212, 140, 148, 0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary i {
+    color: var(--ai-accent);
+}
+
+.btn-secondary:hover {
+    border-color: var(--ai-accent);
+    background-color: #faf7ff;
+    transform: translateY(-3px);
+}
+
+/* ট্রাস্ট ব্যাজ */
+.hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 24px;
+    border-top: 1px solid rgba(212, 140, 148, 0.2);
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.trust-item i {
+    color: var(--primary-dark);
+    font-size: 14px;
+}
+
+/* ডান পাশ: হিরো ইমেজ ও ফ্লোটিং কার্ড */
+.hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+/* আর্চ (Arch) শেপ প্রিমিয়াম ইমেজ ফ্রেম */
+.hero-image-frame {
+    width: 100%;
+    max-width: 460px;
+    height: 550px;
+    border-radius: 230px 230px 24px 24px;
+    overflow: hidden;
+    border: 8px solid #ffffff;
+    box-shadow: 0 25px 55px rgba(212, 140, 148, 0.22);
+    background-color: #f7e4e7;
+}
+
+.hero-image-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ফ্লোটিং কার্ড কমন স্টাইল */
+.floating-card {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 14px 18px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #ffffff;
+    animation: floatAnim 4s ease-in-out infinite;
+}
+
+@keyframes floatAnim {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+
+/* AI কার্ড পজিশন */
+.ai-card {
+    top: 65px;
+    left: -15px;
+}
+
+.card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(142, 108, 239, 0.14);
+    color: var(--ai-accent);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+
+/* প্রোডাক্ট মিনি কার্ড পজিশন */
+.product-mini-card {
+    bottom: 35px;
+    right: -15px;
+    animation-delay: 1.5s;
+}
+
+.product-mini-card img {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.card-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-muted);
+}
+
+.card-text strong {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.mini-price {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+/* ================= Responsive Design ================= */
+@media (max-width: 1024px) {
+    .hero-content h1 {
+        font-size: 44px;
+    }
+    .hero-image-frame {
+        height: 480px;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-section {
+        padding-top: 110px;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 50px;
+    }
+
+    .hero-desc {
+        margin: 0 auto 30px auto;
+    }
+
+    .hero-buttons,
+    .hero-trust {
+        justify-content: center;
+    }
+
+    .ai-card {
+        left: 10px;
+    }
+
+    .product-mini-card {
+        right: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-image-frame {
+        height: 400px;
+        max-width: 340px;
+    }
+
+    .floating-card {
+        padding: 10px 14px;
+    }
+}
+
+
+
+/* ================= Skincare Section Styling ================= */
+.skincare-section {
+    padding: 80px 6%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+}
+
+.section-tag {
+    display: inline-block;
+    background-color: var(--badge-bg);
+    color: var(--primary-dark);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+}
+
+.section-header p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* প্রোডাক্ট গ্রিড লেআউট */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 30px;
+}
+
+/* প্রতিটি প্রোডাক্ট কার্ড */
+.product-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(212, 140, 148, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(212, 140, 148, 0.12);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(212, 140, 148, 0.18);
+}
+
+/* ছবির কন্টেইনার ও ব্যাজ */
+.product-image {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    background-color: #f8f1f2;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.07);
+}
+
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 20px;
+    z-index: 2;
+}
+
+.product-badge.organic {
+    background-color: #7ca382;
+}
+
+/* প্রোডাক্টের বিস্তারিত তথ্য */
+.product-info {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-category {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+}
+
+.product-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.product-desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+/* রেটিং এবং দাম */
+.price-rating-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-top: 12px;
+    border-top: 1px solid #f2e6e8;
+}
+
+.price {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.rating {
+    font-size: 13px;
+    color: #f5a623;
+}
+
+.rating span {
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+/* Add to Bag বাটন */
+.add-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: transparent;
+    color: var(--primary-dark);
+    border: 1.5px solid var(--primary-color);
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+/* ================= Responsive Design ================= */
+@media (max-width: 768px) {
+    .skincare-section {
+        padding: 60px 5%;
+    }
+    .section-header h2 {
+        font-size: 30px;
+    }
+}
+
+/* ================= Makeup Section Styling ================= */
+.makeup-section {
+    padding: 80px 6%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* সেকশন হেডার */
+.section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+}
+
+.section-tag {
+    display: inline-block;
+    background-color: var(--badge-bg);
+    color: var(--primary-dark);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+}
+
+.section-header p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* মেকআপ গ্রিড লেআউট */
+.makeup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 30px;
+}
+
+/* প্রতিটি মেকআপ কার্ড */
+.makeup-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(201, 104, 118, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(201, 104, 118, 0.12);
+    display: flex;
+    flex-direction: column;
+}
+
+.makeup-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(201, 104, 118, 0.18);
+}
+
+/* ছবির কন্টেইনার ও ব্যাজ */
+.makeup-image {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    background-color: #f7ecee;
+    overflow: hidden;
+}
+
+.makeup-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.makeup-card:hover .makeup-image img {
+    transform: scale(1.07);
+}
+
+.makeup-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 20px;
+    z-index: 2;
+}
+
+.makeup-badge.vegan {
+    background-color: #6d9474;
+}
+
+/* কার্ডের তথ্য */
+.makeup-info {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.makeup-category {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+}
+
+.makeup-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.makeup-desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 14px;
+    flex-grow: 1;
+}
+
+/* কালার শেড সোয়াচেস (Color Swatches) */
+.shade-swatches {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.shade {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #dcdcdc;
+    transition: transform 0.2s ease;
+}
+
+.shade:hover,
+.shade.active {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 1.5px var(--primary-dark);
+}
+
+.shade-count {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+/* দাম ও রেটিং */
+.price-rating-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-top: 12px;
+    border-top: 1px solid #f2e4e6;
+}
+
+.price {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.rating {
+    font-size: 13px;
+    color: #f5a623;
+}
+
+.rating span {
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+/* Add to Bag বাটন */
+.add-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: transparent;
+    color: var(--primary-dark);
+    border: 1.5px solid var(--primary-color);
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+/* ================= Responsive Design ================= */
+@media (max-width: 768px) {
+    .makeup-section {
+        padding: 60px 5%;
+    }
+    .section-header h2 {
+        font-size: 30px;
+    }
+}
+
+/* ================= AI Skin Quiz Section ================= */
+.ai-quiz-section {
+    padding: 90px 6%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.quiz-container {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 60px;
+    align-items: center;
+}
+
+/* বাম পাশের কন্টেন্ট */
+.ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(142, 108, 239, 0.12);
+    color: var(--ai-accent);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 30px;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+}
+
+.quiz-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+}
+
+.quiz-subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+/* ইন্টার‍্যাক্টিভ কুইজ কার্ড */
+.quiz-box {
+    background: var(--card-bg);
+    padding: 32px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(142, 108, 239, 0.08);
+    border: 1px solid var(--border-light);
+}
+
+.quiz-progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.step-percent {
+    color: var(--primary-dark);
+    font-weight: 600;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background-color: #f3e8ea;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--ai-accent));
+    border-radius: 10px;
+}
+
+.question-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 18px;
+}
+
+/* অপশন কার্ড গ্রিড */
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.option-card {
+    cursor: pointer;
+    position: relative;
+}
+
+/* আসল রেডিও বাটন লুকিয়ে রাখা */
+.option-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+}
+
+.option-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    border: 1.5px solid #ece4e6;
+    border-radius: 12px;
+    background-color: #fcfafa;
+    transition: all 0.25s ease;
+}
+
+.option-content i {
+    font-size: 16px;
+    color: var(--primary-color);
+}
+
+.option-content span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.option-card:hover .option-content {
+    border-color: var(--primary-color);
+    background-color: #fff6f7;
+}
+
+/* সিলেক্ট করা অপশনের স্টাইল */
+.option-card input[type="radio"]:checked + .option-content {
+    border-color: var(--primary-dark);
+    background-color: #fcebed;
+    box-shadow: 0 4px 12px rgba(212, 140, 148, 0.18);
+}
+
+/* কুইজ বাটনসমূহ */
+.quiz-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    flex: 1;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    font-size: 14.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(181, 101, 112, 0.3);
+}
+
+.btn-outline {
+    padding: 14px 22px;
+    background: transparent;
+    color: var(--ai-accent);
+    border: 1.5px solid var(--ai-accent);
+    border-radius: 30px;
+    font-size: 14.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    background: var(--ai-accent);
+    color: #ffffff;
+}
+
+/* ডান পাশ: AI Face Scan ভিজ্যুয়াল কার্ড */
+.quiz-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.scan-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    height: 520px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+    border: 4px solid #ffffff;
+}
+
+.scan-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* অ্যানিমেটেড AI স্ক্যানিং লাইন */
+.scanner-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #8e6cef, #ffffff, #8e6cef, transparent);
+    box-shadow: 0 0 15px #8e6cef;
+    animation: scanMove 3.5s infinite ease-in-out;
+}
+
+@keyframes scanMove {
+    0% { top: 10%; opacity: 0.4; }
+    50% { top: 85%; opacity: 1; }
+    100% { top: 10%; opacity: 0.4; }
+}
+
+/* ফ্লোটিং AI ডাটা কার্ড (Glassmorphism) */
+.floating-stat {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 14px 18px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+.stat-top {
+    top: 25px;
+    right: 20px;
+}
+
+.stat-bottom {
+    bottom: 25px;
+    left: 20px;
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e8f5e9;
+    color: #4caf50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+}
+
+.stat-icon.ai-pulse {
+    background: rgba(142, 108, 239, 0.15);
+    color: var(--ai-accent);
+}
+
+.stat-label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* ================= Responsive Design ================= */
+@media (max-width: 992px) {
+    .quiz-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .quiz-content h2 {
+        font-size: 32px;
+    }
+
+    .scan-card {
+        height: 440px;
+    }
+}
+
+@media (max-width: 576px) {
+    .ai-quiz-section {
+        padding: 60px 5%;
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-box {
+        padding: 22px;
+    }
+
+    .quiz-actions {
+        flex-direction: column;
+    }
+}
+
+
+
+/* ================= Best Sellers Section ================= */
+.bestsellers-section {
+    padding: 85px 6%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* হেডার এবং View All বাটন */
+.bestsellers-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 45px;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.header-text {
+    max-width: 580px;
+}
+
+.section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #fdf3e7;
+    color: var(--gold-accent);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 15px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+}
+
+.header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.header-text p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.view-all-btn {
+    text-decoration: none;
+    color: var(--primary-dark);
+    font-size: 14.5px;
+    font-weight: 500;
+    padding: 11px 24px;
+    border: 1.5px solid var(--primary-color);
+    border-radius: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.view-all-btn:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+/* প্রোডাক্ট গ্রিড লেআউট */
+.bestsellers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 28px;
+}
+
+/* প্রতিটি বেস্ট সেলার কার্ড */
+.bs-card {
+    background: var(--card-bg);
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+    box-shadow: 0 10px 28px rgba(212, 140, 148, 0.07);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.bs-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 36px rgba(212, 140, 148, 0.16);
+}
+
+/* ছবির কন্টেইনার, র‍্যাংক ব্যাজ ও উইশলিস্ট আইকন */
+.bs-image {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    background-color: #f9eff0;
+    overflow: hidden;
+}
+
+.bs-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.bs-card:hover .bs-image img {
+    transform: scale(1.07);
+}
+
+.rank-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    background: linear-gradient(135deg, #2c2728, #4a4143);
+    color: #f7e3c4;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 5px 13px;
+    border-radius: 20px;
+    letter-spacing: 0.4px;
+    z-index: 2;
+}
+
+.wishlist-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    color: var(--text-dark);
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.25s ease;
+    z-index: 2;
+}
+
+.wishlist-btn:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+/* কার্ডের বিস্তারিত তথ্য */
+.bs-info {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.bs-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.bs-category {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 500;
+}
+
+.sold-count {
+    font-size: 11.5px;
+    color: #d96b43;
+    background-color: #fff2ed;
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.bs-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.bs-desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 14px;
+    flex-grow: 1;
+}
+
+/* ৫-স্টার রেটিং রো */
+.rating-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.stars {
+    color: #f5a623;
+    font-size: 12.5px;
+}
+
+.review-text {
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+/* কার্ড ফুটার: দাম ও Add বাটন */
+.bs-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid #f4e6e8;
+}
+
+.price-box {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.current-price {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--primary-dark);
+}
+
+.old-price {
+    font-size: 14px;
+    color: #a39c9e;
+    text-decoration: line-through;
+}
+
+.add-bag-btn {
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.add-bag-btn:hover {
+    background-color: var(--primary-dark);
+    transform: scale(1.03);
+}
+
+/* ================= Responsive Design ================= */
+@media (max-width: 768px) {
+    .bestsellers-section {
+        padding: 60px 5%;
+    }
+    .header-text h2 {
+        font-size: 30px;
+    }
+    .bestsellers-header {
+        align-items: flex-start;
+    }
+}
+
+
+/* ================= About Us Section ================= */
+.about-section {
+    padding: 95px 6%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+/* বাম পাশ: ইমেজ কোলাজ লেআউট */
+.about-visuals {
+    position: relative;
+    padding-bottom: 45px;
+    padding-right: 35px;
+}
+
+.main-img-box {
+    width: 100%;
+    height: 490px;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(212, 140, 148, 0.16);
+}
+
+.main-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ওভারল্যাপিং ছোট ছবি */
+.sub-img-box {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 220px;
+    height: 220px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 6px solid var(--bg-cream);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+}
+
+.sub-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ফ্লোটিং এক্সপেরিয়েন্স ব্যাজ */
+.experience-badge {
+    position: absolute;
+    top: 30px;
+    left: -20px;
+    background: var(--card-bg);
+    padding: 18px 22px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(212, 140, 148, 0.2);
+    border: 1px solid rgba(212, 140, 148, 0.2);
+    max-width: 170px;
+}
+
+.exp-number {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.exp-text {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-dark);
+    line-height: 1.3;
+    display: block;
+}
+
+/* ডান পাশ: টেক্সট কন্টেন্ট */
+.section-tag {
+    display: inline-block;
+    background-color: var(--badge-bg);
+    color: var(--primary-dark);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.about-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text-dark);
+    margin-bottom: 18px;
+}
+
+.lead-text {
+    font-size: 16px;
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin-bottom: 14px;
+}
+
+.body-text {
+    font-size: 14.5px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+/* ব্র্যান্ড ভ্যালু গ্রিড */
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 32px;
+    padding: 22px;
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid rgba(212, 140, 148, 0.15);
+}
+
+.value-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.value-icon {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 10px;
+    background-color: var(--badge-bg);
+    color: var(--primary-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 15px;
+}
+
+.value-item h4 {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 2px;
+}
+
+.value-item p {
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+/* ফুটার: স্ট্যাটিসটিক্স ও বাটন */
+.about-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.stats-group {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.stat-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--primary-dark);
+}
+
+.stat-box span {
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+.stat-divider {
+    width: 1px;
+    height: 38px;
+    background-color: #e6d5d8;
+}
+
+.story-btn {
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: #ffffff;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 14.5px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.story-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(179, 98, 108, 0.3);
+}
+
+/* ================= Responsive Design ================= */
+@media (max-width: 992px) {
+    .about-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .about-visuals {
+        max-width: 550px;
+        margin: 0 auto;
+    }
+
+    .experience-badge {
+        left: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    .about-section {
+        padding: 60px 5%;
+    }
+
+    .about-content h2 {
+        font-size: 30px;
+    }
+
+    .main-img-box {
+        height: 360px;
+    }
+
+    .sub-img-box {
+        width: 150px;
+        height: 150px;
+    }
+
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/
+
+/* ================= Contact Us Section ================= */
+:root {
+    --primary-color: #d48c94;      /* সফট রোজ পিঙ্ক */
+    --primary-dark: #b3626c;       /* ডার্ক রোজ পিঙ্ক */
+    --bg-cream: #fff9fa;           /* হালকা ক্রিমি ব্যাকগ্রাউন্ড */
+    --card-bg: #ffffff;            /* সাদা কার্ড ব্যাকগ্রাউন্ড */
+    --text-dark: #262223;          /* ডার্ক চারকোল টেক্সট */
+    --text-muted: #6e686a;         /* হালকা গ্রে টেক্সট */
+    --badge-bg: #fcebed;           /* ব্যাজের হালকা পিঙ্ক ব্যাকগ্রাউন্ড */
+    --border-color: #ebdadd;       /* সফট বর্ডার কালার */
+    --error-color: #d9534f;        /* এরর মেসেজ কালার */
+}
+
+.contact-section {
+    padding: 90px 6%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* সেকশন হেডার */
+.section-header {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 55px auto;
+}
+
+.section-tag {
+    display: inline-block;
+    background-color: var(--badge-bg);
+    color: var(--primary-dark);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+}
+
+.section-header p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* ২-কলাম কন্টেইনার */
+.contact-container {
+    display: grid;
+    grid-template-columns: 0.9fr 1.3fr;
+    background: var(--card-bg);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(212, 140, 148, 0.12);
+    border: 1px solid rgba(212, 140, 148, 0.18);
+}
+
+/* বাম কলাম: কন্টাক্ট ইনফরমেশন */
+.contact-info {
+    background: linear-gradient(145deg, #d48c94, #b3626c);
+    color: #ffffff;
+    padding: 45px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.info-desc {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.88);
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.info-items {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.info-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+}
+
+.info-item h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.info-item p {
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* সোশ্যাল আইকন */
+.social-links {
+    display: flex;
+    gap: 14px;
+}
+
+.social-links a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background: #ffffff;
+    color: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+/* ডান কলাম: ফর্ম স্টাইলিং */
+.contact-form-box {
+    padding: 45px 45px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 14px;
+    color: var(--text-dark);
+    background-color: #fffdfd;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(212, 140, 148, 0.12);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.error-msg {
+    color: var(--error-color);
+    font-size: 12px;
+    margin-top: 5px;
+    min-height: 16px;
+}
+
+/* সাবমিট বাটন */
+.submit-btn {
+    width: 100%;
+    padding: 15px 28px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(179, 98, 108, 0.3);
+}
+
+/* সাকসেস মেসেজ বক্স */
+.form-success {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 14px 18px;
+    background-color: #edf7ed;
+    border: 1px solid #b7dfb9;
+    border-radius: 12px;
+    color: #2e6b32;
+    font-size: 13.5px;
+    animation: fadeIn 0.4s ease;
+}
+
+.form-success i {
+    font-size: 20px;
+    color: #3d8b40;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= Responsive Design ================= */
+@media (max-width: 960px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info,
+    .contact-form-box {
+        padding: 35px 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    .contact-section {
+        padding: 60px 5%;
+    }
+
+    .section-header h2 {
+        font-size: 30px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* ================= 4-Column Footer Styling ================= */
+.footer {
+    background-color: #262021;
+    color: #e8dfe1;
+    padding-top: 75px;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 6% 60px 6%;
+    display: grid;
+    grid-template-columns: 1.3fr 0.8fr 0.9fr 1.3fr;
+    gap: 45px;
+}
+
+/* কলাম ১: ব্র্যান্ড লোগো ও সোশ্যাল আইকন */
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 16px;
+    letter-spacing: 0.8px;
+}
+
+.footer-logo span {
+    color: var(--primary-color);
+}
+
+.brand-desc {
+    font-size: 14px;
+    color: var(--footer-muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-socials a {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 15px;
+    border: 1px solid var(--border-subtle);
+    transition: all 0.3s ease;
+}
+
+.footer-socials a:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* কলাম হেডিং */
+.footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 22px;
+    position: relative;
+}
+
+/* হেডিংয়ের নিচে ছোট রোজ-পিঙ্ক লাইন */
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 32px;
+    height: 2px;
+    background-color: var(--primary-color);
+}
+
+/* কলাম ২ ও ৩: ফুটার লিংকসমূহ */
+.footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links li a {
+    text-decoration: none;
+    color: var(--footer-muted);
+    font-size: 14px;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links li a:hover {
+    color: var(--primary-color);
+    padding-left: 6px;
+}
+
+/* কলাম ৪: নিউজলেটার ফর্ম */
+.newsletter-col p {
+    font-size: 14px;
+    color: var(--footer-muted);
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.newsletter-col p strong {
+    color: var(--primary-color);
+}
+
+.newsletter-form {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(212, 140, 148, 0.3);
+    border-radius: 30px;
+    padding: 5px;
+    margin-bottom: 20px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 10px 16px;
+    color: #ffffff;
+    font-size: 13.5px;
+}
+
+.newsletter-form input::placeholder {
+    color: var(--footer-muted);
+}
+
+.newsletter-form button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    transition: transform 0.25s ease;
+}
+
+.newsletter-form button:hover {
+    transform: scale(1.06);
+}
+
+.footer-contact-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--footer-muted);
+}
+
+.footer-contact-mini i {
+    color: var(--primary-color);
+    margin-right: 8px;
+}
+
+/* ফুটার বটম বার */
+.footer-bottom {
+    border-top: 1px solid var(--border-subtle);
+    padding: 22px 6%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 13.5px;
+    color: var(--footer-muted);
+}
+
+.footer-bottom strong {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.payment-methods {
+    display: flex;
+    gap: 14px;
+    font-size: 24px;
+    color: var(--footer-muted);
+}
+
+.payment-methods i:hover {
+    color: #ffffff;
+    transition: color 0.3s ease;
+}
+
+/* ================= Responsive Design ================= */
+@media (max-width: 1024px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    .footer {
+        padding-top: 55px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+/* CSS Variables: GlowAura Brand Colors */
+
+
+/* ================= Main Widget Positioning ================= */
+:root {
+    --rose-primary: #d48c94;
+    --rose-dark: #b3626c;
+    --ai-lavender: #8e6cef;
+    --bg-soft: #fff9fa;
+    --text-dark: #262223;
+    --text-muted: #6e686a;
+}
+
+.glow-chatbot-widget {
+    position: fixed;
+    bottom: 26px;
+    right: 26px;
+    z-index: 9999;
+}
+
+/* ================= Animated Launcher Button ================= */
+.launcher-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.launcher-badge {
+    background: #ffffff;
+    color: var(--text-dark);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 25px;
+    margin-right: 14px;
+    box-shadow: 0 8px 22px rgba(212, 140, 148, 0.22);
+    border: 1px solid rgba(212, 140, 148, 0.25);
+    animation: gentleFloat 3s ease-in-out infinite;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+.launcher-btn {
+    position: relative;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--rose-primary), var(--ai-lavender));
+    color: #ffffff;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 28px rgba(142, 108, 239, 0.35);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.launcher-btn:hover {
+    transform: scale(1.08);
+}
+
+/* বাটনের চারপাশে পালস অ্যানিমেশন */
+.ripple-circle {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose-primary), var(--ai-lavender));
+    z-index: -1;
+    opacity: 0.6;
+    animation: rippleEffect 2.5s infinite ease-out;
+}
+
+.ripple-circle.second {
+    animation-delay: 1.25s;
+}
+
+@keyframes rippleEffect {
+    0% {
+        transform: scale(1);
+        opacity: 0.65;
+    }
+    100% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+}
+
+/* ওপেন/ক্লোজ আইকন পরিবর্তন */
+.launcher-btn .icon-close {
+    display: none;
+}
+
+.launcher-btn.is-open .icon-chat {
+    display: none;
+}
+
+.launcher-btn.is-open .icon-close {
+    display: block;
+    animation: spinIn 0.3s ease;
+}
+
+@keyframes spinIn {
+    from { transform: rotate(-90deg); opacity: 0; }
+    to { transform: rotate(0); opacity: 1; }
+}
+
+/* ================= Chat Window ================= */
+.chat-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 375px;
+    background: #ffffff;
+    border-radius: 22px;
+    box-shadow: 0 20px 50px rgba(38, 34, 35, 0.16);
+    border: 1px solid rgba(212, 140, 148, 0.25);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    /* স্মুথ অ্যানিমেশন */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(22px) scale(0.94);
+    transform-origin: bottom right;
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chat-window.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+/* হেডার */
+.chat-header {
+    background: linear-gradient(135deg, var(--rose-dark), var(--ai-lavender));
+    color: #ffffff;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ai-avatar {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+}
+
+.status-dot {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 10px;
+    height: 10px;
+    background-color: #4ade80;
+    border: 2px solid var(--ai-lavender);
+    border-radius: 50%;
+}
+
+.header-info h4 {
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+.header-info span {
+    font-size: 11px;
+    opacity: 0.88;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.header-actions button {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.25s ease;
+}
+
+.header-actions button:hover {
+    background: rgba(255, 255, 255, 0.32);
+}
+
+/* মেসেজ বডি */
+.chat-messages {
+    height: 340px;
+    padding: 18px;
+    overflow-y: auto;
+    background-color: var(--bg-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message {
+    max-width: 82%;
+    padding: 12px 15px;
+    border-radius: 16px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    animation: fadeSlideUp 0.3s ease;
+}
+
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bot-msg {
+    background: #ffffff;
+    color: var(--text-dark);
+    border: 1px solid #f2e4e6;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+.user-msg {
+    background: linear-gradient(135deg, var(--rose-primary), var(--rose-dark));
+    color: #ffffff;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+/* কুইক সাজেশন চিপস */
+.quick-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 4px;
+}
+
+.chip-btn {
+    background: #ffffff;
+    color: var(--rose-dark);
+    border: 1px solid rgba(212, 140, 148, 0.4);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chip-btn:hover {
+    background: var(--rose-primary);
+    color: #ffffff;
+}
+
+/* টাইপিং ইন্ডিকেটর অ্যানিমেশন */
+.typing-dots {
+    display: flex;
+    gap: 5px;
+    padding: 14px 18px;
+    background: #ffffff;
+    border: 1px solid #f2e4e6;
+    border-radius: 16px;
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+    width: fit-content;
+}
+
+.typing-dots span {
+    width: 7px;
+    height: 7px;
+    background-color: var(--rose-primary);
+    border-radius: 50%;
+    animation: dotBounce 1.3s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotBounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1.1); opacity: 1; }
+}
+
+/* ইনপুট ফর্ম */
+.chat-input-form {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    background: #ffffff;
+    border-top: 1px solid #f2e4e6;
+    gap: 10px;
+}
+
+.chat-input-form input {
+    flex: 1;
+    border: 1.5px solid #ebdadd;
+    border-radius: 25px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.chat-input-form input:focus {
+    border-color: var(--ai-lavender);
+}
+
+.send-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--rose-primary), var(--ai-lavender));
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.send-btn:hover {
+    transform: scale(1.08);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .chat-window {
+        width: 320px;
+        right: -10px;
+    }
+    .launcher-badge {
+        display: none;
+    }
+}

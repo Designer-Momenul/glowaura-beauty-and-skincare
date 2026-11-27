@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowAura — AI-Powered Beauty & Skincare</title>
+ 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <a href="#home" class="logo">Glow<span>Aura</span></a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#skincare">Skincare</a></li>
+            <li><a href="#makeup">Makeup</a></li>
+            <li><a href="#ai-skin-quiz">AI Skin Quiz</a></li>
+            <li><a href="#best-sellers">Best Sellers</a></li>
+            <li><a href="#about-us">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-icons">
+            <i class="fas fa-search" id="searchBtn" title="Search Products"></i>
+            <i class="far fa-user" title="Account"></i>
+            <div class="cart-icon" title="Shopping Bag">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-badge">2</span>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+
+        <div class="search-box" id="searchBox">
+            <input type="text" placeholder="Search serums, cleansers...">
+            <i class="fas fa-arrow-right" style="color: var(--primary-color); font-size: 14px;"></i>
+        </div>
+    </nav>
+
+    <section class="hero-section" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-tag">
+                    <i class="fas fa-sparkles"></i> Botanical Science + AI Beauty
+                </div>
+                <h1>Reveal Your Natural <span>Radiant Glow</span></h1>
+                <p class="hero-desc">
+                    Personalized, dermatologist-tested skincare crafted with pure plant actives. Take our 60-second AI Skin Quiz to discover your custom routine.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#skincare" class="btn-primary">
+                        Shop Collection <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#ai-skin-quiz" class="btn-secondary">
+                        <i class="fas fa-magic"></i> Take AI Skin Quiz
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <div class="trust-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>100% Cruelty-Free</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Dermatologist Approved</span>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-star" style="color: #f5a623;"></i>
+                        <span>4.9/5 (50K+ Reviews)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image-frame">
+                    <img src="images/model.png" alt="Glowing Skincare Model">
+                </div>
+
+                <div class="floating-card ai-card">
+                    <div class="card-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="card-text">
+                        <span class="card-label">AI Skin Diagnostic</span>
+                        <strong>98% Routine Accuracy</strong>
+                    </div>
+                </div>
+
+                <div class="floating-card product-mini-card">
+                    <img src="images/img-006.png" alt="Vitamin C Serum">
+                    <div class="card-text">
+                        <span class="card-label">Top Pick</span>
+                        <strong>Vitamin C Glow Serum</strong>
+                        <span class="mini-price">$34.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skincare-section" id="skincare">
+        <div class="section-header">
+            <span class="section-tag">Pure & Natural</span>
+            <h2>Skincare Essentials</h2>
+            <p>Discover dermatologist-tested, botanical skincare formulated to hydrate, repair, and bring out your natural radiance.</p>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge">Best Seller</span>
+                    <img src="images/img-001.png" alt="Vitamin C Glow Serum">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Hydration & Glow</span>
+                    <h3 class="product-title">Vitamin C Radiance Serum</h3>
+                    <p class="product-desc">Brightens dull skin, fades dark spots, and boosts collagen with 15% pure Vitamin C.</p>
+                    <div class="price-rating-row">
+                        <span class="price">$34.00</span>
+                        <div class="rating"><i class="fas fa-star"></i> 4.9 <span>(128)</span></div>
+                    </div>
+                    <button class="add-btn"><i class="fas fa-shopping-bag"></i> Add to Bag</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge organic">100% Organic</span>
+                    <img src="images/img-002.png" alt="Rosewater Hydrating Cleanser">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Gentle Cleanser</span>
+                    <h3 class="product-title">Rosewater Foam Cleanser</h3>
+                    <p class="product-desc">Gently removes impurities and makeup without stripping your skin's natural moisture.</p>
+                    <div class="price-rating-row">
+                        <span class="price">$24.00</span>
+                        <div class="rating"><i class="fas fa-star"></i> 4.8 <span>(94)</span></div>
+                    </div>
+                    <button class="add-btn"><i class="fas fa-shopping-bag"></i> Add to Bag</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="images/img-003.png" alt="Hyaluronic Night Cream">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Deep Moisture</span>
+                    <h3 class="product-title">Hyaluronic Barrier Cream</h3>
+                    <p class="product-desc">Locks in 24-hour hydration and repairs damaged skin barrier overnight with ceramides.</p>
+                    <div class="price-rating-row">
+                        <span class="price">$38.00</span>
+                        <div class="rating"><i class="fas fa-star"></i> 4.9 <span>(210)</span></div>
+                    </div>
+                    <button class="add-btn"><i class="fas fa-shopping-bag"></i> Add to Bag</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <span class="product-badge">New</span>
+                    <img src="images/img-004.png" alt="Mineral SPF 50 Sunscreen">
+                </div>
+                <div class="product-info">
+                    <span class="product-category">Sun Protection</span>
+                    <h3 class="product-title">Invisible Mineral SPF 50</h3>
+                    <p class="product-desc">Lightweight, zero-white-cast daily sunscreen enriched with soothing niacinamide.</p>
+                    <div class="price-rating-row">
+                        <span class="price">$29.00</span>
+                        <div class="rating"><i class="fas fa-star"></i> 4.7 <span>(76)</span></div>
+                    </div>
+                    <button class="add-btn"><i class="fas fa-shopping-bag"></i> Add to Bag</button>
+                </div>
+            </div>
+        </div>
+    </section>
+	
+	<!------================= Makeup section   ==================------------>
+
+
+    <section class="makeup-section" id="makeup">
+        
+        <div class="section-header">
+            <span class="section-tag">Glamour & Elegance</span>
+            <h2>Luxury Makeup Collection</h2>
+            <p>Cruelty-free, long-lasting pigments and weightless formulas designed to enhance your everyday beauty.</p>
+        </div>
+
+        <div class="makeup-grid">
+
+            <!-- Product Card 1 -->
+            <div class="makeup-card">
+                <div class="makeup-image">
+                    <span class="makeup-badge">Trending</span>
+                    <img src="images/img-001.png" alt="Velvet Matte Lipstick">
+                </div>
+                <div class="makeup-info">
+                    <span class="makeup-category">Lips</span>
+                    <h3 class="makeup-title">Velvet Matte Lip Tint</h3>
+                    <p class="makeup-desc">Richly pigmented, non-drying matte formula infused with vitamin E for 12-hour wear.</p>
+                    
+                    <!-- Color Shades -->
+                    <div class="shade-swatches">
+                        <span class="shade active" style="background-color: #b5485d;" title="Rose Berry"></span>
+                        <span class="shade" style="background-color: #c96a64;" title="Terracotta Nude"></span>
+                        <span class="shade" style="background-color: #8f2d3b;" title="Classic Crimson"></span>
+                        <span class="shade-count">+4 shades</span>
+                    </div>
+
+                    <div class="price-rating-row">
+                        <span class="price">$22.00</span>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> 4.9 <span>(185)</span>
+                        </div>
+                    </div>
+                    <button class="add-btn">
+                        <i class="fas fa-shopping-bag"></i> Add to Bag
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="makeup-card">
+                <div class="makeup-image">
+                    <span class="makeup-badge vegan">100% Vegan</span>
+                    <img src="images/img-002.png" alt="Silk Glow Foundation">
+                </div>
+                <div class="makeup-info">
+                    <span class="makeup-category">Face</span>
+                    <h3 class="makeup-title">Silk Luminous Foundation</h3>
+                    <p class="makeup-desc">Breathable medium-to-full coverage that blurs pores and leaves a natural dewy finish.</p>
+                    
+                    <!-- Color Shades -->
+                    <div class="shade-swatches">
+                        <span class="shade active" style="background-color: #f0cbb0;" title="Ivory"></span>
+                        <span class="shade" style="background-color: #dfb08c;" title="Warm Beige"></span>
+                        <span class="shade" style="background-color: #b8825c;" title="Golden Honey"></span>
+                        <span class="shade-count">+12 shades</span>
+                    </div>
+
+                    <div class="price-rating-row">
+                        <span class="price">$36.00</span>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> 4.8 <span>(142)</span>
+                        </div>
+                    </div>
+                    <button class="add-btn">
+                        <i class="fas fa-shopping-bag"></i> Add to Bag
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="makeup-card">
+                <div class="makeup-image">
+                    <img src="images/img-003.png" alt="Rose Gold Eyeshadow Palette">
+                </div>
+                <div class="makeup-info">
+                    <span class="makeup-category">Eyes</span>
+                    <h3 class="makeup-title">Nude & Rose Palette</h3>
+                    <p class="makeup-desc">12 blendable matte and shimmer shades crafted for effortless day-to-night eye looks.</p>
+                    
+                    <!-- Color Shades -->
+                    <div class="shade-swatches">
+                        <span class="shade active" style="background-color: #d9a09b;" title="Champagne Pink"></span>
+                        <span class="shade" style="background-color: #9e6b63;" title="Soft Mauve"></span>
+                        <span class="shade" style="background-color: #5c3a36;" title="Espresso"></span>
+                    </div>
+
+                    <div class="price-rating-row">
+                        <span class="price">$42.00</span>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> 4.9 <span>(230)</span>
+                        </div>
+                    </div>
+                    <button class="add-btn">
+                        <i class="fas fa-shopping-bag"></i> Add to Bag
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="makeup-card">
+                <div class="makeup-image">
+                    <span class="makeup-badge">Best Seller</span>
+                    <img src="images/img-004.png" alt="Soft Pinch Liquid Blush">
+                </div>
+                <div class="makeup-info">
+                    <span class="makeup-category">Cheeks</span>
+                    <h3 class="makeup-title">Dewy Liquid Blush</h3>
+                    <p class="makeup-desc">Weightless, buildable liquid blush that melts into skin for a healthy, flushed glow.</p>
+                    
+                    <!-- Color Shades -->
+                    <div class="shade-swatches">
+                        <span class="shade active" style="background-color: #e87a8a;" title="Petal Pink"></span>
+                        <span class="shade" style="background-color: #e06d53;" title="Peach Coral"></span>
+                        <span class="shade" style="background-color: #a84258;" title="Plum Berry"></span>
+                        <span class="shade-count">+3 shades</span>
+                    </div>
+
+                    <div class="price-rating-row">
+                        <span class="price">$25.00</span>
+                        <div class="rating">
+                            <i class="fas fa-star"></i> 4.8 <span>(115)</span>
+                        </div>
+                    </div>
+                    <button class="add-btn">
+                        <i class="fas fa-shopping-bag"></i> Add to Bag
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+	
+	
+	
+	<!------================= Ai- skine quize section===================------->
+	
+
+
+    <section class="ai-quiz-section" id="ai-skin-quiz">
+        <div class="quiz-container">
+
+            <!-- বাম পাশ: AI Skin Quiz কন্টেন্ট এবং অপশন -->
+            <div class="quiz-content">
+                <div class="ai-badge">
+                    <i class="fas fa-sparkles"></i> AI-Powered Dermatology
+                </div>
+                <h2>Find Your Personalized Skincare Routine in 60 Seconds</h2>
+                <p class="quiz-subtitle">Our intelligent skin diagnostic analyzes your skin type, concerns, and environment to build a custom regimen just for you.</p>
+
+                <!-- ইন্টার‍্যাক্টিভ কুইজ বক্স প্রিভিউ -->
+                <div class="quiz-box">
+                    <div class="quiz-progress-header">
+                        <span class="step-text">Step 1 of 4: Skin Type</span>
+                        <span class="step-percent">25%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 25%;"></div>
+                    </div>
+
+                    <h3 class="question-title">How does your skin usually feel by midday?</h3>
+
+                    <!-- অপশন গ্রিড (Radio Buttons) -->
+                    <div class="options-grid">
+                        <label class="option-card">
+                            <input type="radio" name="skin_type" value="dry">
+                            <div class="option-content">
+                                <i class="fas fa-feather-alt"></i>
+                                <span>Tight & Dry</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="skin_type" value="oily" checked>
+                            <div class="option-content">
+                                <i class="fas fa-tint"></i>
+                                <span>Shiny & Oily</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="skin_type" value="combination">
+                            <div class="option-content">
+                                <i class="fas fa-adjust"></i>
+                                <span>Oily T-Zone</span>
+                            </div>
+                        </label>
+
+                        <label class="option-card">
+                            <input type="radio" name="skin_type" value="sensitive">
+                            <div class="option-content">
+                                <i class="fas fa-heart"></i>
+                                <span>Red & Sensitive</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- অ্যাকশন বাটন -->
+                    <div class="quiz-actions">
+                        <button class="btn-primary">
+                            Continue Quiz <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button class="btn-outline">
+                            <i class="fas fa-camera"></i> Try AI Face Scan
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ডান পাশ: ভিজ্যুয়াল AI Skin Scan মকআপ -->
+            <div class="quiz-visual">
+                <div class="scan-card">
+                    <img src="images/img-007.png" alt="AI Skin Analysis">
+                    
+                    <!-- অ্যানিমেটেড স্ক্যানার লাইন -->
+                    <div class="scanner-line"></div>
+
+                    <!-- ফ্লোটিং AI রেজাল্ট কার্ড ১ -->
+                    <div class="floating-stat stat-top">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <div>
+                            <span class="stat-label">Hydration Level</span>
+                            <strong class="stat-value">84% Optimal</strong>
+                        </div>
+                    </div>
+
+                    <!-- ফ্লোটিং AI রেজাল্ট কার্ড ২ -->
+                    <div class="floating-stat stat-bottom">
+                        <div class="stat-icon ai-pulse"><i class="fas fa-robot"></i></div>
+                        <div>
+                            <span class="stat-label">AI Match Found</span>
+                            <strong class="stat-value">Vitamin C + Niacinamide</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+			<!------================= Makeup section===============--------->
+
+
+    <section class="bestsellers-section" id="best-sellers">
+        
+        <!-- সেকশন হেডার ও View All বাটন -->
+        <div class="bestsellers-header">
+            <div class="header-text">
+                <span class="section-tag"><i class="fas fa-crown"></i> Customer Favorites</span>
+                <h2>Our Best Sellers</h2>
+                <p>Tried, tested, and loved by thousands. Discover the most-wanted skincare and beauty icons.</p>
+            </div>
+            <a href="#" class="view-all-btn">
+                View All Favorites <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+        <!-- বেস্ট সেলার প্রোডাক্ট গ্রিড -->
+        <div class="bestsellers-grid">
+
+            <!-- Product Card 1 -->
+            <div class="bs-card">
+                <div class="bs-image">
+                    <span class="rank-badge">#1 Best Seller</span>
+                    <button class="wishlist-btn" title="Add to Wishlist">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <img src="images/img-006.png" alt="Vitamin C Glow Serum">
+                </div>
+                <div class="bs-info">
+                    <div class="bs-meta">
+                        <span class="bs-category">Skincare</span>
+                        <span class="sold-count"><i class="fas fa-fire"></i> 3.2k+ sold</span>
+                    </div>
+                    <h3 class="bs-title">Vitamin C Radiance Serum</h3>
+                    <p class="bs-desc">Our #1 brightening formula that fades dark spots and delivers an instant glass-skin glow.</p>
+                    
+                    <div class="rating-row">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="review-text">4.9 (540 reviews)</span>
+                    </div>
+
+                    <div class="bs-footer">
+                        <div class="price-box">
+                            <span class="current-price">$34.00</span>
+                            <span class="old-price">$42.00</span>
+                        </div>
+                        <button class="add-bag-btn">
+                            <i class="fas fa-shopping-bag"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="bs-card">
+                <div class="bs-image">
+                    <span class="rank-badge">#2 Top Rated</span>
+                    <button class="wishlist-btn" title="Add to Wishlist">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <img src="images/img-001.png" alt="Velvet Matte Lip Tint">
+                </div>
+                <div class="bs-info">
+                    <div class="bs-meta">
+                        <span class="bs-category">Makeup</span>
+                        <span class="sold-count"><i class="fas fa-fire"></i> 2.8k+ sold</span>
+                    </div>
+                    <h3 class="bs-title">Velvet Matte Lip Tint</h3>
+                    <p class="bs-desc">Weightless, smudge-proof lip color with hydrating rosehip oil for all-day comfort.</p>
+                    
+                    <div class="rating-row">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="review-text">4.9 (412 reviews)</span>
+                    </div>
+
+                    <div class="bs-footer">
+                        <div class="price-box">
+                            <span class="current-price">$22.00</span>
+                        </div>
+                        <button class="add-bag-btn">
+                            <i class="fas fa-shopping-bag"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="bs-card">
+                <div class="bs-image">
+                    <span class="rank-badge">#3 Most Loved</span>
+                    <button class="wishlist-btn" title="Add to Wishlist">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <img src="images/img-002.png" alt="Hyaluronic Barrier Cream">
+                </div>
+                <div class="bs-info">
+                    <div class="bs-meta">
+                        <span class="bs-category">Moisturizer</span>
+                        <span class="sold-count"><i class="fas fa-fire"></i> 2.1k+ sold</span>
+                    </div>
+                    <h3 class="bs-title">Hyaluronic Barrier Cream</h3>
+                    <p class="bs-desc">Rich ceramide moisturizer that deeply hydrates and strengthens sensitive skin barriers.</p>
+                    
+                    <div class="rating-row">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="review-text">4.8 (328 reviews)</span>
+                    </div>
+
+                    <div class="bs-footer">
+                        <div class="price-box">
+                            <span class="current-price">$38.00</span>
+                            <span class="old-price">$45.00</span>
+                        </div>
+                        <button class="add-bag-btn">
+                            <i class="fas fa-shopping-bag"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="bs-card">
+                <div class="bs-image">
+                    <span class="rank-badge">#4 Viral Hit</span>
+                    <button class="wishlist-btn" title="Add to Wishlist">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <img src="images/img-002.png" alt="Dewy Liquid Blush">
+                </div>
+                <div class="bs-info">
+                    <div class="bs-meta">
+                        <span class="bs-category">Cheeks</span>
+                        <span class="sold-count"><i class="fas fa-fire"></i> 1.9k+ sold</span>
+                    </div>
+                    <h3 class="bs-title">Dewy Liquid Blush</h3>
+                    <p class="bs-desc">One-dot pigmented liquid blush that blends effortlessly for a natural sun-kissed flush.</p>
+                    
+                    <div class="rating-row">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="review-text">4.9 (295 reviews)</span>
+                    </div>
+
+                    <div class="bs-footer">
+                        <div class="price-box">
+                            <span class="current-price">$25.00</span>
+                        </div>
+                        <button class="add-bag-btn">
+                            <i class="fas fa-shopping-bag"></i> Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+			
+				<!------================= About us ============------->
+				
+
+    <section class="about-section" id="about-us">
+        <div class="about-container">
+
+            <!-- বাম পাশ: ইমেজ কোলাজ ও এক্সপেরিয়েন্স ব্যাজ -->
+            <div class="about-visuals">
+                <div class="main-img-box">
+                    <img src="images/img-001.png" alt="Botanical Skincare Formulation">
+                </div>
+                
+                <div class="sub-img-box">
+                    <img src="images/img-004.png" alt="Glowing Natural Skin">
+                </div>
+
+                <!-- ফ্লোটিং ট্রাস্ট ব্যাজ -->
+                <div class="experience-badge">
+                    <span class="exp-number">100%</span>
+                    <span class="exp-text">Clean & Botanical Formula</span>
+                </div>
+            </div>
+
+            <!-- ডান পাশ: ব্র্যান্ড স্টোরি, ফিচার ও স্ট্যাটিসটিক্স -->
+            <div class="about-content">
+                <span class="section-tag">Our Story & Philosophy</span>
+                <h2>Where Nature Meets Science for Radiant Skin</h2>
+                
+                <p class="lead-text">
+                    At <strong>GlowAura</strong>, we believe skincare should be simple, transparent, and backed by real science—not empty promises.
+                </p>
+                
+                <p class="body-text">
+                    Founded with a mission to bridge pure botanical extracts and clinical dermatology, every formula is thoughtfully crafted without parabens, sulfates, or artificial fragrances. Whether you use our AI Skin Diagnostic or explore our daily essentials, we empower you to embrace your healthiest natural glow.
+                </p>
+
+                <!-- মূল বৈশিষ্ট্যসমূহ (Brand Values) -->
+                <div class="values-grid">
+                    <div class="value-item">
+                        <div class="value-icon"><i class="fas fa-leaf"></i></div>
+                        <div>
+                            <h4>100% Vegan & Pure</h4>
+                            <p>Sustainably sourced plant actives</p>
+                        </div>
+                    </div>
+
+                    <div class="value-item">
+                        <div class="value-icon"><i class="fas fa-paw"></i></div>
+                        <div>
+                            <h4>Cruelty-Free</h4>
+                            <p>Never tested on animals</p>
+                        </div>
+                    </div>
+
+                    <div class="value-item">
+                        <div class="value-icon"><i class="fas fa-flask"></i></div>
+                        <div>
+                            <h4>Clinically Proven</h4>
+                            <p>Dermatologist-approved safety</p>
+                        </div>
+                    </div>
+
+                    <div class="value-item">
+                        <div class="value-icon"><i class="fas fa-recycle"></i></div>
+                        <div>
+                            <h4>Eco-Conscious</h4>
+                            <p>Recyclable glass packaging</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- স্ট্যাটিসটিক্স ও বাটন -->
+                <div class="about-footer">
+                    <div class="stats-group">
+                        <div class="stat-box">
+                            <h3>50K+</h3>
+                            <span>Happy Customers</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-box">
+                            <h3>4.9★</h3>
+                            <span>Average Rating</span>
+                        </div>
+                    </div>
+
+                    <a href="#skincare" class="story-btn">
+                        Explore Our Formulas <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+<!--------------------------  Contact section---------------------------------------->
+
+
+    <section class="contact-section" id="contact">
+        
+        <div class="section-header">
+            <span class="section-tag">Get In Touch</span>
+            <h2>We’d Love to Hear From You</h2>
+            <p>Have a question about your skincare routine, AI skin results, or an order? Our beauty consultants are here to help.</p>
+        </div>
+
+        <div class="contact-container">
+
+            <!-- বাম কলাম: ব্র্যান্ড ও কন্টাক্ট ইনফরমেশন -->
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p class="info-desc">Reach out directly or visit our flagship beauty studio for a personalized skin consultation.</p>
+
+                <div class="info-items">
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Flagship Studio</h4>
+                            <p>House 42, Road 11, Banani, Dhaka 1213</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div>
+                            <h4>Phone & WhatsApp</h4>
+                            <p>+880 1700-000000</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email Support</h4>
+                            <p>care@glowaurabeauty.com</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>Consultation Hours</h4>
+                            <p>Sat - Thu: 10:00 AM – 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- সোশ্যাল মিডিয়া লিংক -->
+                <div class="social-links">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- ডান কলাম: কন্টাক্ট ও মেসেজ ফর্ম -->
+            <div class="contact-form-box">
+                <form id="contactForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" placeholder="e.g. Ayesha Rahman" required>
+                            <small class="error-msg" id="nameError"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" placeholder="e.g. ayesha@example.com" required>
+                            <small class="error-msg" id="emailError"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone Number (Optional)</label>
+                            <input type="tel" id="phone" placeholder="+880 1XXX-XXXXXX">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="topic">Inquiry Topic</label>
+                            <select id="topic">
+                                <option value="skincare">Skincare Routine Advice</option>
+                                <option value="ai-quiz">AI Skin Quiz Support</option>
+                                <option value="order">Order & Delivery Inquiry</option>
+                                <option value="partnership">Brand Collaboration</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message *</label>
+                        <textarea id="message" rows="5" placeholder="Tell us about your skin concerns or how we can help..." required></textarea>
+                        <small class="error-msg" id="messageError"></small>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span>Send Message</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+
+                    <!-- সাকসেস নোটিফিকেশন বক্স -->
+                    <div class="form-success" id="formSuccess">
+                        <i class="fas fa-check-circle"></i>
+                        <p>Thank you! Your message has been sent. Our beauty specialist will reply within 24 hours.</p>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+	
+
+
+    <!-- ================= 4-Column Footer Section ================= -->
+    <footer class="footer">
+        <div class="footer-container">
+            
+            <!-- কলাম ১: ব্র্যান্ড লোগো, বিবরণ ও সোশ্যাল মিডিয়া -->
+            <div class="footer-col brand-col">
+                <a href="#" class="footer-logo">Glow<span>Aura</span></a>
+                <p class="brand-desc">
+                    Clean, dermatologist-tested botanical skincare and AI-powered beauty solutions crafted to bring out your natural radiance.
+                </p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- কলাম ২: কুইক লিংকস (Shop & Explore) -->
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul class="footer-links">
+                    <li><a href="#skincare">Skincare Essentials</a></li>
+                    <li><a href="#makeup">Luxury Makeup</a></li>
+                    <li><a href="#ai-skin-quiz">AI Skin Quiz</a></li>
+                    <li><a href="#best-sellers">Best Sellers</a></li>
+                    <li><a href="#about-us">Our Story</a></li>
+                </ul>
+            </div>
+
+            <!-- কলাম ৩: কাস্টমার কেয়ার ও পলিসি -->
+            <div class="footer-col">
+                <h4>Customer Care</h4>
+                <ul class="footer-links">
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#">Track Your Order</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">FAQs & Skin Guide</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- কলাম ৪: নিউজলেটার সাবস্ক্রিপশন ও যোগাযোগ -->
+            <div class="footer-col newsletter-col">
+                <h4>Join Our Glow Club</h4>
+                <p>Subscribe to get <strong>15% off</strong> your first order, skincare tips, and exclusive launches.</p>
+                
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" aria-label="Subscribe">
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+
+                <div class="footer-contact-mini">
+                    <span><i class="fas fa-envelope"></i> care@glowaurabeauty.com</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Banani, Dhaka, Bangladesh</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ফুটার বটম বার (Copyright & Payment Icons) -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 <strong>GlowAura Beauty</strong>. All Rights Reserved.</p>
+            <div class="payment-methods">
+                <i class="fab fa-cc-visa" title="Visa"></i>
+                <i class="fab fa-cc-mastercard" title="Mastercard"></i>
+                <i class="fab fa-cc-amex" title="American Express"></i>
+                <i class="fab fa-cc-paypal" title="PayPal"></i>
+            </div>
+        </div>
+    </footer>
+
+
+
+
+
+    <!-- ================= AI Integration Chatbot Widget ================= -->
+    <div class="glow-chatbot-widget" id="glowChatbot">
+        
+        <!-- চ্যাট উইন্ডো -->
+        <div class="chat-window" id="chatWindow">
+            
+            <!-- হেডার -->
+            <div class="chat-header">
+                <div class="header-left">
+                    <div class="ai-avatar">
+                        <i class="fas fa-sparkles"></i>
+                        <span class="status-dot"></span>
+                    </div>
+                    <div class="header-info">
+                        <h4>Aura AI Beauty Advisor</h4>
+                        <span id="connectionStatus">AI Online • Ready to Help</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="clearChatBtn" title="Clear Chat"><i class="fas fa-redo-alt"></i></button>
+                    <button id="closeChatBtn" title="Minimize"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+
+            <!-- মেসেজ এরিয়া -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-msg">
+                    Hi gorgeous! ✨ I’m <strong>Aura</strong>, your AI Skincare & Makeup Consultant. Ask me for routine advice, product matches, or skin tips!
+                </div>
+
+                <!-- কুইক সাজেশন বাটন (Quick Chips) -->
+                <div class="quick-chips" id="quickChips">
+                    <button type="button" class="chip-btn" data-msg="Recommend a routine for glowing skin">✨ Glowing Skin Routine</button>
+                    <button type="button" class="chip-btn" data-msg="Best product for oily & acne skin?">💧 Oily & Acne Care</button>
+                    <button type="button" class="chip-btn" data-msg="Tell me about Vitamin C Serum">🍊 Vitamin C Serum</button>
+                </div>
+            </div>
+
+            <!-- ইনপুট এরিয়া -->
+            <form class="chat-input-form" id="chatForm">
+                <input type="text" id="chatInput" placeholder="Ask Aura about your skin..." autocomplete="off" required>
+                <button type="submit" class="send-btn" id="sendBtn" aria-label="Send Message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- অ্যানিমেটেড ফ্লোটিং বাটন -->
+        <div class="launcher-group">
+            <span class="launcher-badge" id="launcherBadge">Need Skincare Help? ✨</span>
+            <button class="launcher-btn" id="launcherBtn" aria-label="Toggle AI Chat">
+                <span class="ripple-circle"></span>
+                <span class="ripple-circle second"></span>
+                <i class="fas fa-comment-dots icon-chat"></i>
+                <i class="fas fa-chevron-down icon-close"></i>
+            </button>
+        </div>
+
+    </div>
+
+
+
+
+ <script src="script.js"></script>
+</body>
+</html>
+
+<!--------------------------  footer section section---------------------------------------->
+
+<!--------------------------  smoothly browse section---------------------------------------->
+
+<!--------------------------  Chat bot section---------------------------------------->
+
+
+
+
+
+	
+	
